@@ -1,27 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jenn's ADHD Tools</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080d">
+  <meta name="description" content="A little collection of tools for making the everyday feel a little less overwhelming.">
+  <title>Jenn's ADHD Tools</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08080d;
+      --panel: #12121a;
+      --text: #f4f4f5;
+      --muted: #b7b3c5;
+      --line: #323143;
+      --purple: #a177ff;
+      --pink: #f26bfa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 15% 15%, #7c3aed27, transparent 35%),
+                  radial-gradient(circle at 85% 20%, #d946ef1e, transparent 35%),
+                  radial-gradient(circle at 55% 90%, #ef444412, transparent 45%);
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #65d6ff; outline-offset: 4px; }
+    .wrap { position: relative; max-width: 1200px; margin: auto; padding: 28px 24px 48px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 700; text-decoration: none; }
+    .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #784c98; border-radius: 12px; background: #24162f; font-size: 1.2rem; }
+    .top-link { color: #e6d3ff; font-size: .85rem; text-decoration-color: #9c70c7; text-underline-offset: 4px; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
+      align-items: center;
+      gap: 20px;
+      min-height: 360px;
+      margin: 32px 0 52px;
+      padding: clamp(28px, 5vw, 58px);
+      overflow: hidden;
+      border: 1px solid #463657;
+      border-radius: 26px;
+      background: radial-gradient(circle at 85% 50%, #8a38b12b, transparent 38%),
+                  linear-gradient(120deg, #191325, #12121a 65%);
+      box-shadow: 0 20px 70px #0005, 0 0 35px #7c3aed12;
+    }
+    .eyebrow { margin: 0 0 12px; color: #dfb9ff; font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(2.5rem, 5.7vw, 4.7rem); line-height: 1.06; letter-spacing: -.045em; }
+    h1 span { color: #efb4ff; }
+    .intro { max-width: 540px; margin: 20px 0 25px; color: #c9c4d5; font-size: 1.05rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 19px;
+      border: 1px solid #d783fa;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #7133c5, #a530aa);
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 25px #a33cca33;
+    }
+    .button:hover { background: linear-gradient(120deg, #8544dc, #c23bc4); }
+    .hero-art { display: grid; place-items: center; min-width: 0; }
+    .hero-art svg { width: min(100%, 340px); height: auto; filter: drop-shadow(0 0 28px #b344df55); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.03em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); }
+    .section-note { color: #c9aedf; font-size: .8rem; white-space: nowrap; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 200px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--purple);
+      border-radius: 18px;
+      background: #12121ae8;
+      box-shadow: 0 0 25px #7c3aed16;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .card:nth-child(even) { border-top-color: var(--pink); }
+    .card:hover { transform: translateY(-4px); border-color: #bc79ec; background: #1c1828; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .icon { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #5b426f; border-radius: 13px; background: #251a32; font-size: 1.35rem; }
+    .arrow { color: #d7adfa; font-size: 1.2rem; }
+    .card h3 { margin: 19px 0 5px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .resources { margin-top: 48px; }
+    .resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .resource-grid .card { min-height: 160px; }
+    footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    footer p { margin: 0; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 12px 18px; }
+    footer a { color: #d8c6e7; text-underline-offset: 4px; }
+    footer a:hover, .top-link:hover { color: #fff; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; margin-top: 24px; }
+      .hero-art { grid-row: 1; }
+      .hero-art svg { width: min(55%, 190px); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .wrap { padding: 20px 16px 36px; }
+      .hero { gap: 10px; padding: 26px; }
+      .cards, .resource-grid { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
 </head>
 <body>
-<h1>Jenn's ADHD Tools</h1>
-<ul>
-<li><a href="RoleComparator.html" target="_blank" rel="noopener noreferrer">Role Comparator</a></li>
-<li><a href="certposter.html" target="_blank" rel="noopener noreferrer">Certificate Poster</a></li>
-<li><a href="countback.html" target="_blank" rel="noopener noreferrer">Count Back</a></li>
-<li><a href="drinkmore.html" target="_blank" rel="noopener noreferrer">Drink More</a></li>
-<li><a href="outthedoor.html" target="_blank" rel="noopener noreferrer">Out the Door</a></li>
-<li><a href="prioritymatrix.html" target="_blank" rel="noopener noreferrer">Priority Matrix</a></li>
-<li><a href="calendermess.ps1" target="_blank" rel="noopener noreferrer">Calendar Mess (PowerShell)</a></li>
-<li><a href="timeruler.tex" target="_blank" rel="noopener noreferrer">Time Ruler (LaTeX)</a></li>
-<li><a href="README.md" target="_blank" rel="noopener noreferrer">README</a></li>
-<li><a href="CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
-<li><a href="CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
-<li><a href="CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a></li>
-<li><a href="SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
-<li><a href="LICENSE" target="_blank" rel="noopener noreferrer">License</a></li>
-</ul>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">🦄</span> Jenn's ADHD Tools</a>
+      <a class="top-link" href="#tools">Explore the tools &darr;</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">A little magic for the messy bits</p>
+          <h1 id="hero-title">A softer landing for <span>busy brains.</span></h1>
+          <p class="intro">Small, colorful tools to help untangle your thoughts, wrangle your time, and make the next step feel a little easier.</p>
+          <a class="button" href="#tools">Find your tool <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 340 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ribbon1" x1="25" y1="65" x2="270" y2="255" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f9a8ff"/><stop offset=".48" stop-color="#d946ef"/><stop offset="1" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="ribbon2" x1="295" y1="65" x2="65" y2="245" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffb5df"/><stop offset=".5" stop-color="#f26bfa"/><stop offset="1" stop-color="#9b7aff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="170" cy="150" r="115" fill="#b650e5" opacity=".07"/>
+            <path d="M75 151c0-50 30-88 72-88 35 0 48 25 61 54l17 37c13 28 25 42 45 42 14 0 25-8 32-19-4 42-29 66-62 66-32 0-48-21-64-54l-17-35c-13-28-25-44-44-44-19 0-32 16-40 41Z" fill="url(#ribbon1)"/>
+            <path d="M265 149c0 50-30 88-72 88-35 0-48-25-61-54l-17-37c-13-28-25-42-45-42-14 0-25 8-32 19 4-42 29-66 62-66 32 0 48 21 64 54l17 35c13 28 25 44 44 44 19 0 32-16 40-41Z" fill="url(#ribbon2)" opacity=".93"/>
+            <path d="M51 46v20m-10-10h20M285 229v18m-9-9h18M268 44v12m-6-6h12" stroke="#f4ccff" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="49" cy="232" r="3" fill="#d2a4ff"/><circle cx="296" cy="105" r="3" fill="#ffb9e8"/>
+          </svg>
+        </div>
+      </section>
+
+      <section id="tools" aria-labelledby="tools-heading">
+        <div class="section-heading">
+          <div><p class="eyebrow">Your little toolbox</p><h2 id="tools-heading">Pick a place to start</h2><p>One thing at a time. You've got this.</p></div>
+          <span class="section-note">A little less chaos, a little more sparkle ✨</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="RoleComparator.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">🔮</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Role Comparator</h3><p>Make sense of the differences between Entra roles and permissions.</p>
+          </a>
+          <a class="card" href="certposter.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">🎓</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Certificate Poster</h3><p>Explore certification options in a colorful, searchable matrix.</p>
+          </a>
+          <a class="card" href="countback.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">⏳</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Count Back</h3><p>Work backwards from your target time and plan your way out the door.</p>
+          </a>
+          <a class="card" href="drinkmore.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">💧</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Drink More</h3><p>Build a simple time ladder with five upcoming intervals.</p>
+          </a>
+          <a class="card" href="outthedoor.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">🚪</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Out the Door</h3><p>Figure out when to start getting ready so you can arrive on time.</p>
+          </a>
+          <a class="card" href="prioritymatrix.html" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">🦄</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Priority Matrix</h3><p>Compare tasks two at a time and discover what deserves your attention first.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="resources" aria-labelledby="resources-heading">
+        <div class="section-heading"><div><p class="eyebrow">A little something extra</p><h2 id="resources-heading">More ways to make it work</h2><p>For when you need a script or something you can print.</p></div></div>
+        <div class="resource-grid">
+          <a class="card" href="calendermess.ps1" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">📅</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Calendar Mess</h3><p>A PowerShell script for calendar wrangling.</p>
+          </a>
+          <a class="card" href="timeruler.tex" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">📏</span><span class="arrow" aria-hidden="true">↗</span></div>
+            <h3>Time Ruler</h3><p>A printable time-tracking guide in LaTeX.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made for busy brains, with a little unicorn magic. 🦄</p>
+      <nav aria-label="Project information">
+        <a href="LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      </nav>
+    </footer>
+  </div>
 </body>
 </html>
